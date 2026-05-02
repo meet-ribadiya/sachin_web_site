@@ -1,20 +1,80 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { trustBadges, trustStats } from "@/lib/site-data";
+
+function AnimatedTrustValue({ suffix, target }: { suffix: string; target: number }) {
+  const [value, setValue] = useState(0);
+  const rootRef = useRef<HTMLSpanElement>(null);
+  const hasStartedRef = useRef(false);
+
+  useEffect(() => {
+    const element = rootRef.current;
+    if (!element) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || hasStartedRef.current) {
+          return;
+        }
+
+        hasStartedRef.current = true;
+        const startTime = performance.now();
+        const durationMs = 1400;
+
+        const animate = (currentTime: number) => {
+          const progress = Math.min((currentTime - startTime) / durationMs, 1);
+          const easedProgress = 1 - Math.pow(1 - progress, 3);
+          setValue(Math.round(target * easedProgress));
+
+          if (progress < 1) {
+            window.requestAnimationFrame(animate);
+          }
+        };
+
+        window.requestAnimationFrame(animate);
+      },
+      { threshold: 0.45 }
+    );
+
+    observer.observe(element);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [target]);
+
+  return (
+    <span ref={rootRef} className="tabular-nums">
+      {value}
+      {suffix}
+    </span>
+  );
+}
 
 export default function TrustBar() {
   const statCards = trustStats.map((stat, index) => (
     <motion.article
-      key={stat.label}
+      key={stat.id}
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.45, delay: index * 0.08 }}
-      className="rounded-[1.75rem] border border-white/10 bg-white/[0.05] p-6 backdrop-blur-sm"
+      className="group rounded-[1.75rem] border border-white/10 bg-white/[0.05] p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-gold/25 hover:bg-white/[0.08] hover:shadow-[0_22px_50px_rgba(10,25,47,0.2)]"
     >
-      <p className="text-2xl font-black text-brand-white sm:text-3xl">{stat.value}</p>
-      <p className="mt-2 text-sm leading-6 text-brand-light-slate">{stat.label}</p>
+      <div className="flex items-start justify-between gap-4">
+        <p className="text-2xl font-black text-brand-white sm:text-3xl">
+          <AnimatedTrustValue suffix={stat.suffix} target={stat.value} />
+        </p>
+        <span className="rounded-full border border-brand-gold/25 bg-brand-gold/10 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-brand-gold-light">
+          Trusted
+        </span>
+      </div>
+      <p className="mt-3 text-base font-semibold text-brand-white">{stat.label}</p>
+      <p className="mt-2 text-sm leading-6 text-brand-light-slate">{stat.detail}</p>
     </motion.article>
   ));
 
@@ -41,7 +101,7 @@ export default function TrustBar() {
             <span className="h-1.5 w-1.5 rounded-full bg-brand-gold" />
             Why clients stay
           </span>
-          <h2 className="text-3xl font-bold text-brand-white sm:text-4xl">
+          <h2 className="bg-gradient-to-r from-brand-white via-brand-gold-light to-brand-gold bg-clip-text text-3xl font-bold text-transparent sm:text-4xl">
             Steady compliance support with a premium client experience.
           </h2>
         </div>

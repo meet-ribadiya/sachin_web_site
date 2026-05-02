@@ -28,6 +28,14 @@ export interface ReviewItem {
   rating: number;
 }
 
+export interface TrustStat {
+  id: string;
+  value: number;
+  suffix: string;
+  label: string;
+  detail: string;
+}
+
 export const aboutHighlights = [
   "Chartered Accountant with practical corporate experience",
   "Strategic support for audit, taxation, ROC, and compliance",
@@ -61,11 +69,35 @@ export const aboutValues: AboutValue[] = [
   },
 ];
 
-export const trustStats = [
-  { label: "Happy clients", value: "150+" },
-  { label: "Returns filed", value: "500+" },
-  { label: "Audit and compliance focus", value: "End-to-end" },
-  { label: "Response style", value: "Proactive" },
+export const trustStats: TrustStat[] = [
+  {
+    id: "clients",
+    label: "Happy clients",
+    value: 150,
+    suffix: "+",
+    detail: "Long-term relationships built on calm execution and dependable follow-through.",
+  },
+  {
+    id: "returns",
+    label: "Returns filed",
+    value: 500,
+    suffix: "+",
+    detail: "Consistent filing discipline across direct tax, GST, and recurring compliance work.",
+  },
+  {
+    id: "timeline",
+    label: "Typical response style",
+    value: 24,
+    suffix: "h",
+    detail: "Fast, practical communication that helps clients keep momentum during active work.",
+  },
+  {
+    id: "compliance",
+    label: "Compliance confidence",
+    value: 99,
+    suffix: "%",
+    detail: "Documentation-led processes that reduce missed steps and last-minute filing stress.",
+  },
 ];
 
 export const trustBadges = [

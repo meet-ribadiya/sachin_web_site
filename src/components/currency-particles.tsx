@@ -30,7 +30,7 @@ export default function CurrencyParticles() {
     <span
       key={particle.id}
       aria-label={particle.label}
-      className="absolute select-none font-semibold text-brand-gold/75 animate-currency-float"
+      className="absolute select-none font-semibold text-brand-gold/80 animate-currency-float"
       style={{
         left: particle.left,
         top: particle.top,
@@ -38,7 +38,7 @@ export default function CurrencyParticles() {
         opacity: particle.opacity,
         animationDuration: particle.duration,
         animationDelay: particle.delay,
-        textShadow: "0 0 18px rgba(212, 175, 55, 0.16)",
+        textShadow: "0 0 18px rgba(212, 175, 55, 0.24)",
         fontFamily: "var(--font-inter), var(--font-geist-sans), Arial, Helvetica, sans-serif",
         ["--currency-rotate" as string]: particle.rotation,
       }}

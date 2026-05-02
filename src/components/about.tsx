@@ -12,7 +12,7 @@ export default function AboutSection() {
   const highlightElements = aboutHighlights.map((item) => (
     <li
       key={item}
-      className="rounded-2xl border border-brand-gold/15 bg-brand-gold/[0.08] px-4 py-3 text-sm font-medium leading-6 text-brand-blue"
+      className="rounded-2xl border border-brand-gold/20 bg-gradient-to-r from-brand-gold/[0.14] to-white px-4 py-3 text-sm font-semibold leading-6 text-brand-blue shadow-[0_14px_28px_rgba(212,175,55,0.08)] transition-transform duration-300 hover:-translate-y-0.5"
     >
       {item}
     </li>
@@ -24,13 +24,13 @@ export default function AboutSection() {
     return (
       <div
         key={metric.label}
-        className="rounded-3xl border border-brand-blue/[0.08] bg-white p-5 shadow-[0_18px_40px_rgba(17,34,64,0.06)]"
+        className="group rounded-3xl border border-brand-blue/[0.1] bg-white p-5 shadow-[0_18px_40px_rgba(17,34,64,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-brand-gold/25 hover:shadow-[0_26px_50px_rgba(17,34,64,0.1)]"
       >
-        <div className="mb-4 inline-flex rounded-2xl bg-brand-blue/5 p-3 text-brand-blue">
+        <div className="mb-4 inline-flex rounded-2xl bg-brand-blue/5 p-3 text-brand-blue transition-colors duration-300 group-hover:bg-brand-gold group-hover:text-brand-blue">
           <Icon className="h-5 w-5" />
         </div>
         <p className="text-lg font-bold text-brand-blue">{metric.value}</p>
-        <p className="mt-1 text-sm leading-6 text-brand-slate">{metric.label}</p>
+        <p className="mt-1 text-sm leading-6 text-brand-blue/70">{metric.label}</p>
       </div>
     );
   });
@@ -48,7 +48,7 @@ export default function AboutSection() {
         0{index + 1}
       </div>
       <h3 className="text-xl font-bold text-brand-blue">{value.title}</h3>
-      <p className="mt-3 text-sm leading-7 text-brand-slate">{value.description}</p>
+      <p className="mt-3 text-sm leading-7 text-brand-blue/75">{value.description}</p>
     </motion.article>
   ));
 
@@ -68,15 +68,15 @@ export default function AboutSection() {
               description="SB Accounting Office is built around clarity, precision, and calm execution. The focus is not only on compliance, but on giving founders and operators cleaner financial visibility so they can move with confidence."
             />
 
-            <div className="space-y-5 text-sm leading-8 text-brand-slate sm:text-base">
+            <div className="space-y-5 text-sm leading-8 text-brand-blue/80 sm:text-base">
               <p>
-                <span className="font-semibold text-brand-blue">
+                <span className="font-semibold text-brand-gold">
                   Sachin Baravaliya brings a grounded mix of corporate discipline and practical advisory.
                 </span>{" "}
                 That combination helps clients move through filings, audits, and tax decisions with less friction and more control.
               </p>
               <p>
-                The approach is intentionally hands-on, documentation-led, and tailored to the pace of real businesses, especially those growing quickly and trying to stay compliant without losing momentum.
+                The approach is intentionally <span className="font-semibold text-brand-blue">hands-on, documentation-led, and tailored</span> to the pace of real businesses, especially those growing quickly and trying to stay compliant without losing momentum.
               </p>
             </div>
 

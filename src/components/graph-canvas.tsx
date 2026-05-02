@@ -24,16 +24,22 @@ const LAYER_CONFIG = [
   { color: TEAL, glow: "rgba(100, 255, 218, 0.07)", lineWidth: 1.9, depth: 0.5, amplitude: 34 },
   { color: GOLD, glow: "rgba(212, 175, 55, 0.05)", lineWidth: 1.5, depth: 0.74, amplitude: 26 },
 ] as const;
-const POINT_COUNT = 20;
+const DESKTOP_POINT_COUNT = 20;
+const MOBILE_POINT_COUNT = 12;
 
 function createLayers(width: number): GraphLayer[] {
+  const isMobile = width < 768;
+  const pointCount = isMobile ? MOBILE_POINT_COUNT : DESKTOP_POINT_COUNT;
+
   return LAYER_CONFIG.map((layerConfig) => {
-    const points: GraphPoint[] = Array.from({ length: POINT_COUNT }, (_, index) => {
-      const xRatio = index / (POINT_COUNT - 1);
+    const points: GraphPoint[] = Array.from({ length: pointCount }, (_, index) => {
+      const xRatio = index / (pointCount - 1);
+      const amplitude = isMobile ? layerConfig.amplitude * 0.68 : layerConfig.amplitude;
+
       return {
         x: width * (0.08 + xRatio * 0.84),
         depth: layerConfig.depth,
-        amplitude: layerConfig.amplitude + Math.random() * 10,
+        amplitude: amplitude + Math.random() * (isMobile ? 6 : 10),
         phase: Math.random() * Math.PI * 2,
         speed: 0.22 + Math.random() * 0.12,
       };
@@ -81,12 +87,14 @@ export default function GraphCanvas() {
     let width = 0;
     let height = 0;
     let dpr = 1;
+    let isMobileViewport = false;
     let layers: GraphLayer[] = [];
 
     const resizeCanvas = () => {
       width = canvas.offsetWidth;
       height = canvas.offsetHeight;
       dpr = window.devicePixelRatio || 1;
+      isMobileViewport = width < 768;
 
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
@@ -96,9 +104,9 @@ export default function GraphCanvas() {
 
     const drawBackgroundGrid = (time: number) => {
       const rowCount = 8;
-      const columnCount = 9;
-      const baseLineY = height * 0.72;
-      const perspectiveLift = height * 0.28;
+      const columnCount = isMobileViewport ? 6 : 9;
+      const baseLineY = isMobileViewport ? height * 0.76 : height * 0.72;
+      const perspectiveLift = isMobileViewport ? height * 0.2 : height * 0.28;
 
       context.save();
       context.lineWidth = 1;
@@ -132,7 +140,7 @@ export default function GraphCanvas() {
     };
 
     const drawGraphLayer = (layer: GraphLayer, time: number) => {
-      const baseline = height * (0.66 - layer.points[0].depth * 0.2);
+      const baseline = height * ((isMobileViewport ? 0.7 : 0.66) - layer.points[0].depth * 0.2);
       const stems: Array<{
         baseX: number;
         baseY: number;
@@ -166,7 +174,7 @@ export default function GraphCanvas() {
           baseY: projectedBase.y,
           pointX: projectedPoint.x,
           pointY: projectedPoint.y,
-          radius: 2.6 * projectedPoint.scale + 1.1,
+          radius: (isMobileViewport ? 2.1 : 2.6) * projectedPoint.scale + 1,
         });
       });
 

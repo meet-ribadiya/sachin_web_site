@@ -18,10 +18,10 @@ export default function SectionHeading({
   const descriptionClassName = theme === "dark" ? "text-brand-light-slate" : "text-brand-slate";
   const accentLineClassName =
     theme === "dark" ? "from-brand-gold via-brand-gold-light to-transparent" : "from-brand-gold via-brand-blue/35 to-transparent";
-  const titleAccentClassName =
+  const titleGradientClassName =
     theme === "dark"
-      ? "from-brand-gold via-brand-gold-light to-brand-white/90"
-      : "from-brand-blue via-brand-gold to-brand-blue";
+      ? "from-brand-white via-brand-gold-light to-brand-gold"
+      : "from-brand-blue via-brand-gold to-brand-blue-light";
   const headingBlockClassName = `flex max-w-3xl flex-col gap-4 ${alignmentClassName}`;
   const accentLine = (
     <span
@@ -38,11 +38,11 @@ export default function SectionHeading({
       </span>
       {accentLine}
       <h2
-        className={`text-3xl font-bold leading-tight tracking-[-0.03em] sm:text-4xl md:text-5xl ${titleClassName}`}
+        className={`bg-gradient-to-r bg-clip-text text-3xl font-bold leading-tight tracking-[-0.03em] text-transparent sm:text-4xl md:text-5xl ${titleGradientClassName} ${titleClassName}`}
       >
         {title}
       </h2>
-      <div className={`h-[2px] w-28 rounded-full bg-gradient-to-r ${titleAccentClassName} opacity-85`} aria-hidden="true" />
+      <div className={`h-[2px] w-28 rounded-full bg-gradient-to-r ${titleGradientClassName} opacity-85`} aria-hidden="true" />
       <p className={`max-w-2xl text-sm leading-7 sm:text-base ${descriptionClassName}`}>
         {description}
       </p>

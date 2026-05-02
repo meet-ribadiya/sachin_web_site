@@ -43,7 +43,7 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <PageLoader />
         <Navbar />
-        <main className="flex-grow pt-20">{children}</main>
+        <main className="relative flex-grow pt-20">{children}</main>
         <Footer />
         <FloatingCallButton />
       </body>
