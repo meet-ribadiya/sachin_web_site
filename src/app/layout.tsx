@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import Footer from "@/components/footer";
-import FloatingCallButton from "@/components/floating-call-button";
 import Navbar from "@/components/navbar";
-import PageLoader from "@/components/page-loader";
+import FloatingCallButton from "@/components/floating-call-button";
+import ClientWrapper from "@/components/client-wrapper";
 import "./globals.css";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,11 +38,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
-        <PageLoader />
+        <ClientWrapper />
         <Navbar />
         <main className="relative flex-grow pt-20">{children}</main>
         <Footer />

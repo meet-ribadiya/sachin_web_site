@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import SectionHeading from "./section-heading";
@@ -37,7 +37,10 @@ const quickContactItems = [
   },
 ];
 
+const FORM_EMAIL_ADDRESS = "SB@gmail.com";
+
 export default function ContactSection() {
+  const [submissionMessage, setSubmissionMessage] = useState("");
   const consultationDescription =
     "The contact experience is intentionally simple: clear contact options, a short form, and strong mobile readability so users can convert without friction.";
   const requestDescription =
@@ -76,7 +79,43 @@ export default function ContactSection() {
 
   const handleFormSubmit = useCallback((event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const form = event.currentTarget;
+
+    if (!form.reportValidity()) {
+      setSubmissionMessage("Please complete all required fields before submitting.");
+      return;
+    }
+
+    const formData = new FormData(form);
+    const fullName = String(formData.get("fullName") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim();
+    const serviceNeeded = String(formData.get("serviceNeeded") ?? "").trim();
+    const preferredContact = String(formData.get("preferredContact") ?? "").trim();
+    const requirement = String(formData.get("requirement") ?? "").trim();
+
+    const subject = `Consultation Request - ${fullName}`;
+    const bodyLines = [
+      `Full Name: ${fullName}`,
+      `Email Address: ${email}`,
+      `Service Needed: ${serviceNeeded || "Not specified"}`,
+      `Preferred Contact: ${preferredContact || "Not specified"}`,
+      "",
+      "Requirement:",
+      requirement,
+    ];
+    const body = bodyLines.join("\n");
+    const mailtoHref = `mailto:${FORM_EMAIL_ADDRESS}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    setSubmissionMessage("Your email app is opening with the consultation details.");
+    window.location.href = mailtoHref;
+    form.reset();
   }, []);
+
+  const submissionMessageElement = submissionMessage ? (
+    <p className="rounded-2xl border border-brand-gold/20 bg-brand-gold/[0.08] px-4 py-3 text-sm font-medium text-brand-blue">
+      {submissionMessage}
+    </p>
+  ) : null;
 
   return (
     <section id="contact" className="bg-[#f8fafc] py-20 sm:py-24">
@@ -119,6 +158,7 @@ export default function ContactSection() {
                 <label className="space-y-2">
                   <span className="text-sm font-semibold text-brand-blue">Full name</span>
                   <input
+                    name="fullName"
                     type="text"
                     required
                     placeholder="Your name"
@@ -128,6 +168,7 @@ export default function ContactSection() {
                 <label className="space-y-2">
                   <span className="text-sm font-semibold text-brand-blue">Email address</span>
                   <input
+                    name="email"
                     type="email"
                     required
                     placeholder="you@example.com"
@@ -139,14 +180,14 @@ export default function ContactSection() {
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className="space-y-2">
                   <span className="text-sm font-semibold text-brand-blue">Service needed</span>
-                  <select className="form-field w-full">
+                  <select name="serviceNeeded" className="form-field w-full">
                     <option value="">Select a service</option>
                     {serviceOptions}
                   </select>
                 </label>
                 <label className="space-y-2">
                   <span className="text-sm font-semibold text-brand-blue">Preferred contact</span>
-                  <select className="form-field w-full">
+                  <select name="preferredContact" className="form-field w-full">
                     <option value="">Choose one</option>
                     <option value="phone">Phone call</option>
                     <option value="email">Email</option>
@@ -158,12 +199,15 @@ export default function ContactSection() {
               <label className="space-y-2">
                 <span className="text-sm font-semibold text-brand-blue">Brief requirement</span>
                 <textarea
+                  name="requirement"
                   rows={5}
                   required
                   placeholder="Tell us what you need help with."
                   className="form-field form-field-textarea w-full"
                 />
               </label>
+
+              {submissionMessageElement}
 
               <button
                 type="submit"

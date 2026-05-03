@@ -103,7 +103,7 @@ export default function HeroSection() {
           transition={{ duration: 0.8, delay: 0.16, ease: "easeOut" }}
           className="max-w-3xl text-[2.35rem] font-extrabold leading-[1.05] tracking-[-0.04em] text-brand-white sm:text-[3rem] md:text-[4.1rem]"
         >
-          Precision Finance for
+          Precision Finance for 
           <br className="hidden md:block" />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-gold via-[#f3dfa0] to-brand-gold animate-gradient-pan">
             Confident Business Growth

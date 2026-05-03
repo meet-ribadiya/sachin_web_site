@@ -4,18 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Landmark, Menu, X } from "lucide-react";
 
-interface NavLink {
-  name: string;
-  sectionId: string;
-}
-
-interface NavButtonProps {
-  isActive: boolean;
-  label: string;
-  onPress: () => void;
-}
-
-const NAV_LINKS: NavLink[] = [
+const NAV_LINKS = [
   { name: "Home", sectionId: "hero" },
   { name: "About", sectionId: "about" },
   { name: "Services", sectionId: "services" },
@@ -23,234 +12,190 @@ const NAV_LINKS: NavLink[] = [
   { name: "Contact", sectionId: "contact" },
 ];
 
+// ✅ Smooth scroll
 function scrollToSection(sectionId: string) {
   const section = document.getElementById(sectionId);
-  if (!section) {
-    return;
-  }
+  if (!section) return;
 
   const header = document.querySelector("header");
-  const headerOffset = header instanceof HTMLElement ? header.offsetHeight : 0;
-  const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+  const offset = header instanceof HTMLElement ? header.offsetHeight : 80;
+
+  const top =
+    section.getBoundingClientRect().top + window.scrollY - offset - 10;
 
   window.scrollTo({
-    top: Math.max(sectionTop - headerOffset - 8, 0),
+    top,
     behavior: "smooth",
   });
-}
-
-function DesktopNavButton({ isActive, label, onPress }: NavButtonProps) {
-  const buttonClassName = isActive
-    ? "relative text-sm font-semibold text-brand-gold focus:outline-none"
-    : "relative text-sm font-semibold text-brand-white/90 transition-colors duration-200 hover:text-brand-gold focus:outline-none";
-
-  return (
-    <button onClick={onPress} className={buttonClassName} type="button">
-      {label}
-      {isActive ? (
-        <motion.span
-          layoutId="active-nav-link"
-          className="absolute -bottom-1.5 left-0 right-0 h-0.5 rounded-full bg-brand-gold"
-          transition={{ type: "spring", stiffness: 360, damping: 28 }}
-        />
-      ) : null}
-    </button>
-  );
-}
-
-function MobileNavButton({ isActive, label, onPress }: NavButtonProps) {
-  const buttonClassName = isActive
-    ? "rounded-2xl border border-brand-gold/25 bg-white/[0.08] px-4 py-3 text-left text-base font-medium text-brand-gold"
-    : "rounded-2xl border border-transparent px-4 py-3 text-left text-base font-medium text-brand-white/80 transition-colors duration-200 hover:text-brand-gold";
-
-  return (
-    <button onClick={onPress} className={buttonClassName} type="button">
-      {label}
-    </button>
-  );
 }
 
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState("hero");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
-  const handleSectionPress = useCallback((sectionId: string) => {
-    scrollToSection(sectionId);
-    setActiveSection(sectionId);
-    setMobileMenuOpen(false);
-  }, []);
-
-  const handleLogoPress = useCallback(() => {
-    handleSectionPress("hero");
-  }, [handleSectionPress]);
-
-  const handleConsultPress = useCallback(() => {
-    handleSectionPress("contact");
-  }, [handleSectionPress]);
-
-  const handleMenuToggle = useCallback(() => {
-    setMobileMenuOpen((currentValue) => !currentValue);
-  }, []);
-
-  const closeMobileMenu = useCallback(() => {
-    setMobileMenuOpen(false);
-  }, []);
-
-  const syncActiveSectionFromScroll = useCallback(() => {
-    const header = document.querySelector("header");
-    const headerOffset = header instanceof HTMLElement ? header.offsetHeight : 0;
-    const currentScrollLine = window.scrollY + headerOffset + 120;
-
-    const matchedSection =
-      NAV_LINKS.findLast((link) => {
-        const section = document.getElementById(link.sectionId);
-        if (!(section instanceof HTMLElement)) {
-          return false;
-        }
-
-        return section.offsetTop <= currentScrollLine;
-      })?.sectionId ?? "hero";
-
-    setActiveSection(matchedSection);
-  }, []);
-
+  // ✅ FIXED active tracking using scroll (MOST RELIABLE)
   useEffect(() => {
-    const sections = NAV_LINKS.map((link) => document.getElementById(link.sectionId)).filter(
-      (section): section is HTMLElement => section instanceof HTMLElement
-    );
-
-    if (sections.length === 0) {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleEntries = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((entryA, entryB) => entryB.intersectionRatio - entryA.intersectionRatio);
-
-        if (visibleEntries.length > 0) {
-          setActiveSection(visibleEntries[0].target.id);
-        }
-      },
-      {
-        rootMargin: "-38% 0px -45% 0px",
-        threshold: [0.2, 0.35, 0.5, 0.65],
-      }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    const syncFrame = window.requestAnimationFrame(syncActiveSectionFromScroll);
-
-    return () => {
-      window.cancelAnimationFrame(syncFrame);
-      sections.forEach((section) => observer.unobserve(section));
-      observer.disconnect();
-    };
-  }, [syncActiveSectionFromScroll]);
-
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 768) {
-        closeMobileMenu();
-      }
-
-      syncActiveSectionFromScroll();
-    };
-
     const handleScroll = () => {
-      syncActiveSectionFromScroll();
+      const header = document.querySelector("header");
+      const offset = header instanceof HTMLElement ? header.offsetHeight : 80;
+
+      const scrollPosition = window.scrollY + offset + 50;
+
+      let currentSection = "hero";
+
+      for (const link of NAV_LINKS) {
+        const section = document.getElementById(link.sectionId);
+        if (!section) continue;
+
+        if (section.offsetTop <= scrollPosition) {
+          currentSection = link.sectionId;
+        }
+      }
+
+      setActiveSection(currentSection);
+
+      // progress bar
+      const totalHeight =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+
+      setScrollProgress((window.scrollY / totalHeight) * 100);
     };
 
-    window.addEventListener("resize", handleResize);
+    handleScroll(); // initial run
+
     window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, [closeMobileMenu, syncActiveSectionFromScroll]);
+  // ✅ Mobile safe click
+  const handleSectionPress = useCallback((sectionId: string) => {
+    setMobileMenuOpen(false);
 
-  const desktopLinks = NAV_LINKS.map((link) => (
-    <DesktopNavButton
-      key={link.sectionId}
-      isActive={activeSection === link.sectionId}
-      label={link.name}
-      onPress={() => handleSectionPress(link.sectionId)}
-    />
-  ));
+    setTimeout(() => {
+      scrollToSection(sectionId);
+    }, 120);
+  }, []);
 
-  const mobileLinks = NAV_LINKS.map((link) => (
-    <MobileNavButton
-      key={link.sectionId}
-      isActive={activeSection === link.sectionId}
-      label={link.name}
-      onPress={() => handleSectionPress(link.sectionId)}
-    />
-  ));
+  const NavButton = ({
+    label,
+    sectionId,
+  }: {
+    label: string;
+    sectionId: string;
+  }) => {
+    const isActive = activeSection === sectionId;
 
-  const menuButtonLabel = mobileMenuOpen ? "Close menu" : "Open menu";
-  const menuButtonIcon = mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />;
-  const mobileMenuPanel = mobileMenuOpen ? (
-    <motion.div
-      initial={{ opacity: 0, height: 0 }}
-      animate={{ opacity: 1, height: "auto" }}
-      exit={{ opacity: 0, height: 0 }}
-      className="overflow-hidden border-t border-white/10 bg-brand-blue md:hidden"
-    >
-      <div className="flex flex-col gap-3 px-6 py-5">
-        {mobileLinks}
-        <button
-          onClick={handleConsultPress}
-          className="mt-2 w-full rounded-full border border-brand-gold/20 bg-brand-gold px-5 py-3 text-sm font-bold text-brand-blue shadow-lg shadow-brand-gold/15 transition-all duration-200 hover:bg-brand-gold-light active:scale-[0.98] focus:outline-none"
-          type="button"
-        >
-          Consult Now
-        </button>
-      </div>
-    </motion.div>
-  ) : null;
+    return (
+      <button
+        onClick={() => handleSectionPress(sectionId)}
+        className={`relative text-sm font-semibold transition ${isActive
+            ? "text-brand-gold"
+            : "text-brand-white/80 hover:text-brand-gold"
+          }`}
+      >
+        {label}
+        {isActive && (
+          <motion.span
+            layoutId="nav-indicator"
+            className="absolute -bottom-1 left-0 right-0 h-[2px] bg-brand-gold rounded-full"
+          />
+        )}
+      </button>
+    );
+  };
 
   return (
-    <header className="fixed top-0 z-50 w-full border-b border-white/10 bg-brand-blue/95 shadow-[0_12px_30px_rgba(10,25,47,0.3)] backdrop-blur-md">
-      <div className="container mx-auto flex items-center justify-between px-6 py-4">
-        <button
-          onClick={handleLogoPress}
-          className="group flex items-center gap-3 focus:outline-none"
-          aria-label="Scroll to top"
-          type="button"
-        >
-          <div className="rounded-xl bg-brand-gold p-2 text-brand-blue transition-colors duration-300 group-hover:bg-brand-gold-light">
-            <Landmark className="h-5 w-5" />
-          </div>
-          <span className="text-xl font-bold tracking-tight text-brand-white transition-colors duration-300 group-hover:text-brand-gold">
-            SB Accounting
-          </span>
-        </button>
-
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
-          {desktopLinks}
-          <button
-            onClick={handleConsultPress}
-            className="rounded-full border border-brand-gold/15 bg-brand-gold px-5 py-2.5 text-sm font-bold text-brand-blue shadow-lg shadow-brand-gold/15 transition-all duration-200 hover:bg-brand-gold-light hover:shadow-brand-gold/30 active:scale-[0.98] focus:outline-none"
-            type="button"
-          >
-            Consult Now
-          </button>
-        </nav>
-
-        <button
-          className="p-2 text-brand-white transition-colors hover:text-brand-gold focus:outline-none md:hidden"
-          onClick={handleMenuToggle}
-          aria-label={menuButtonLabel}
-          aria-expanded={mobileMenuOpen}
-          type="button"
-        >
-          {menuButtonIcon}
-        </button>
+    <>
+      {/* 🔥 Scroll Progress */}
+      <div className="fixed top-0 left-0 w-full h-[3px] z-[60]">
+        <div
+          className="h-full bg-brand-gold transition-all duration-150"
+          style={{ width: `${scrollProgress}%` }}
+        />
       </div>
 
-      <AnimatePresence>{mobileMenuPanel}</AnimatePresence>
-    </header>
+      <header className="fixed top-0 z-50 w-full bg-brand-blue/95 backdrop-blur-xl border-b border-white/10">
+        <div className="container mx-auto flex items-center justify-between px-6 py-4">
+          {/* LOGO */}
+          <button
+            onClick={() => handleSectionPress("hero")}
+            className="flex items-center gap-3 group"
+          >
+            <div className="bg-brand-gold p-2 rounded-xl text-brand-blue group-hover:scale-110 transition">
+              <Landmark />
+            </div>
+            <span className="text-white font-bold tracking-tight">
+              SB Accounting
+            </span>
+          </button>
+
+          {/* DESKTOP */}
+          <nav className="hidden md:flex items-center gap-8">
+            {NAV_LINKS.map((link) => (
+              <NavButton
+                key={link.sectionId}
+                label={link.name}
+                sectionId={link.sectionId}
+              />
+            ))}
+          </nav>
+
+          {/* MOBILE BUTTON */}
+          <button
+            onClick={() => setMobileMenuOpen((p) => !p)}
+            className="md:hidden text-white"
+          >
+            {mobileMenuOpen ? <X /> : <Menu />}
+          </button>
+        </div>
+
+        {/* 🔥 IMPROVED MOBILE MENU */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="md:hidden px-4 pb-6"
+            >
+              <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 shadow-xl p-4 flex flex-col gap-2">
+                {NAV_LINKS.map((link, i) => {
+                  const isActive = activeSection === link.sectionId;
+
+                  return (
+                    <motion.button
+                      key={link.sectionId}
+                      onClick={() => handleSectionPress(link.sectionId)}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: i * 0.05 }}
+                      className={`flex items-center justify-between px-4 py-3 rounded-xl transition ${isActive
+                          ? "bg-brand-gold/10 text-brand-gold"
+                          : "text-white/80 hover:bg-white/10"
+                        }`}
+                    >
+                      <span>{link.name}</span>
+                      {isActive && (
+                        <span className="w-2 h-2 bg-brand-gold rounded-full" />
+                      )}
+                    </motion.button>
+                  );
+                })}
+
+                {/* CTA */}
+                <button
+                  onClick={() => handleSectionPress("contact")}
+                  className="mt-3 w-full bg-brand-gold text-brand-blue font-semibold py-3 rounded-xl shadow hover:scale-[1.02] transition"
+                >
+                  Consult Now
+                </button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
+    </>
   );
 }
