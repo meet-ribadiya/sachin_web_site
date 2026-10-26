@@ -1,7 +1,7 @@
-export const PHONE_DISPLAY = "+91 XXXXX XXXXX";
-export const PHONE_HREF = "tel:+910000000000";
-export const EMAIL_ADDRESS = "info@sbaccounting.com";
-export const EMAIL_HREF = "mailto:info@sbaccounting.com";
+export const PHONE_DISPLAY = "+91 70435 69905";
+export const PHONE_HREF = "tel:+917043569905";
+export const EMAIL_ADDRESS = "sachinbarvaliya@gmail.com";
+export const EMAIL_HREF = "mailto:sachinbarvaliya@gmail.com";
 export const OFFICE_LOCATION = "Ahmedabad, Gujarat, India";
 
 export interface AboutValue {
@@ -75,28 +75,32 @@ export const trustStats: TrustStat[] = [
     label: "Happy clients",
     value: 150,
     suffix: "+",
-    detail: "Long-term relationships built on calm execution and dependable follow-through.",
+    detail:
+      "Long-term relationships built on calm execution and dependable follow-through.",
   },
   {
     id: "returns",
     label: "Returns filed",
     value: 500,
     suffix: "+",
-    detail: "Consistent filing discipline across direct tax, GST, and recurring compliance work.",
+    detail:
+      "Consistent filing discipline across direct tax, GST, and recurring compliance work.",
   },
   {
     id: "timeline",
     label: "Typical response style",
     value: 24,
     suffix: "h",
-    detail: "Fast, practical communication that helps clients keep momentum during active work.",
+    detail:
+      "Fast, practical communication that helps clients keep momentum during active work.",
   },
   {
     id: "compliance",
     label: "Compliance confidence",
     value: 99,
     suffix: "%",
-    detail: "Documentation-led processes that reduce missed steps and last-minute filing stress.",
+    detail:
+      "Documentation-led processes that reduce missed steps and last-minute filing stress.",
   },
 ];
 
@@ -113,7 +117,8 @@ export const services: ServiceItem[] = [
   {
     id: "statutory-audit",
     title: "Statutory Audit",
-    summary: "Structured audits designed for compliance confidence and stakeholder trust.",
+    summary:
+      "Structured audits designed for compliance confidence and stakeholder trust.",
     details:
       "Audit engagements are planned around documentation quality, reporting clarity, and regulator-ready execution.",
     highlights: ["Compliance review", "Risk-based testing", "Final reporting"],
@@ -122,25 +127,36 @@ export const services: ServiceItem[] = [
   {
     id: "tax-audit",
     title: "Tax Audit",
-    summary: "Accurate tax audit support with practical documentation and timely filing.",
+    summary:
+      "Accurate tax audit support with practical documentation and timely filing.",
     details:
       "Suitable for businesses that need dependable working papers, reconciliations, and smooth year-end coordination.",
-    highlights: ["Section 44AB support", "Working papers", "Deadline discipline"],
+    highlights: [
+      "Section 44AB support",
+      "Working papers",
+      "Deadline discipline",
+    ],
     icon: "calculator",
   },
   {
     id: "bookkeeping",
     title: "Accounting and Bookkeeping",
-    summary: "Clean books that create visibility for daily operations and long-term planning.",
+    summary:
+      "Clean books that create visibility for daily operations and long-term planning.",
     details:
       "Records, reconciliations, and reporting workflows are kept disciplined so financial decisions are based on reliable data.",
-    highlights: ["Daily bookkeeping", "Bank reconciliation", "Monthly reporting"],
+    highlights: [
+      "Daily bookkeeping",
+      "Bank reconciliation",
+      "Monthly reporting",
+    ],
     icon: "book-open-text",
   },
   {
     id: "litigation",
     title: "Litigation and Notices",
-    summary: "Measured support for notices, replies, and departmental follow-through.",
+    summary:
+      "Measured support for notices, replies, and departmental follow-through.",
     details:
       "The focus is on reducing stress for the client through clear document preparation and response coordination.",
     highlights: ["Notice handling", "Reply drafting", "Follow-up support"],
@@ -149,7 +165,8 @@ export const services: ServiceItem[] = [
   {
     id: "itr",
     title: "ITR Filing",
-    summary: "Dependable filing support for individuals, professionals, and businesses.",
+    summary:
+      "Dependable filing support for individuals, professionals, and businesses.",
     details:
       "Returns are prepared with attention to completeness, supporting records, and filing accuracy.",
     highlights: ["Individual returns", "Business returns", "Timely submission"],
@@ -158,7 +175,8 @@ export const services: ServiceItem[] = [
   {
     id: "tax-planning",
     title: "Taxation and Filing",
-    summary: "Direct and indirect tax support aligned with operational realities.",
+    summary:
+      "Direct and indirect tax support aligned with operational realities.",
     details:
       "Useful for businesses that need recurring compliance support plus practical tax planning input.",
     highlights: ["Tax planning", "Compliance calendar", "Ongoing support"],
@@ -167,7 +185,8 @@ export const services: ServiceItem[] = [
   {
     id: "gst",
     title: "GST Return Filing",
-    summary: "End-to-end GST workflows handled with a strong documentation backbone.",
+    summary:
+      "End-to-end GST workflows handled with a strong documentation backbone.",
     details:
       "Ideal for businesses that need regular return filing, reconciliation, and issue tracking without friction.",
     highlights: ["GSTR filing", "Reconciliation", "Annual return support"],
@@ -176,7 +195,8 @@ export const services: ServiceItem[] = [
   {
     id: "tds",
     title: "TDS Compliance",
-    summary: "Quarterly and recurring TDS responsibilities managed with consistency.",
+    summary:
+      "Quarterly and recurring TDS responsibilities managed with consistency.",
     details:
       "From deduction tracking to return filing, the process is kept efficient and deadline aware.",
     highlights: ["Deduction review", "Challan support", "Quarterly filing"],
@@ -185,7 +205,8 @@ export const services: ServiceItem[] = [
   {
     id: "roc",
     title: "ROC Compliance",
-    summary: "Company compliance support that keeps filings organized and on schedule.",
+    summary:
+      "Company compliance support that keeps filings organized and on schedule.",
     details:
       "A good fit for private limited companies that want fewer last-minute filing pressures.",
     highlights: ["Annual filing", "MCA forms", "Secretarial coordination"],
@@ -194,25 +215,36 @@ export const services: ServiceItem[] = [
   {
     id: "trademark",
     title: "Trademark Registration",
-    summary: "Brand protection support from filing through procedural follow-up.",
+    summary:
+      "Brand protection support from filing through procedural follow-up.",
     details:
       "Useful for businesses formalizing their identity and reducing long-term brand risk.",
-    highlights: ["Trademark filing", "Application tracking", "Documentation help"],
+    highlights: [
+      "Trademark filing",
+      "Application tracking",
+      "Documentation help",
+    ],
     icon: "stamp",
   },
   {
     id: "advisory",
     title: "Advisory Services",
-    summary: "Financial guidance shaped around business realities, not generic templates.",
+    summary:
+      "Financial guidance shaped around business realities, not generic templates.",
     details:
       "Covers cash flow discipline, compliance prioritization, and decision support for growing teams.",
-    highlights: ["Business guidance", "Finance strategy", "Process improvement"],
+    highlights: [
+      "Business guidance",
+      "Finance strategy",
+      "Process improvement",
+    ],
     icon: "lightbulb",
   },
   {
     id: "international-tax",
     title: "International Taxation",
-    summary: "Cross-border tax support for businesses with global exposure or complexity.",
+    summary:
+      "Cross-border tax support for businesses with global exposure or complexity.",
     details:
       "Designed for cases where treaty provisions, foreign transactions, or reporting nuance matters.",
     highlights: ["DTAA support", "Cross-border review", "Structured guidance"],
@@ -221,7 +253,8 @@ export const services: ServiceItem[] = [
   {
     id: "project-reports",
     title: "Project Reports",
-    summary: "Structured reports for funding discussions, loan preparation, and business planning.",
+    summary:
+      "Structured reports for funding discussions, loan preparation, and business planning.",
     details:
       "Reports are framed to be clear for lenders and practical for business owners.",
     highlights: ["CMA data", "Loan support", "Financial projections"],
@@ -230,7 +263,8 @@ export const services: ServiceItem[] = [
   {
     id: "due-diligence",
     title: "Due Diligence",
-    summary: "Focused review support for transactions, investment decisions, and risk discovery.",
+    summary:
+      "Focused review support for transactions, investment decisions, and risk discovery.",
     details:
       "Built for clients who need clarity before they commit time, money, or strategic direction.",
     highlights: ["Financial review", "Risk flagging", "Decision support"],
